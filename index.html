@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Bárbara 💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at 50% 50%, #1a1a40, #000);
+      overflow: hidden;
+    }
+
+    /* Estrelas piscando */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      width: 2px;
+      height: 2px;
+      animation: twinkle 2s infinite ease-in-out;
+      opacity: 0.8;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    /* Corações flutuando */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: float 6s infinite ease-in-out;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-center text-white relative">
+
+  <!-- Geração de estrelas e corações -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const body = document.body;
+
+      // Estrelas
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDelay = Math.random() * 2 + "s";
+        body.appendChild(star);
+      }
+
+      // Corações
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDelay = Math.random() * 6 + "s";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        body.appendChild(heart);
+      }
+    });
+  </script>
+
+  <!-- Caixa principal -->
+  <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-xl border border-pink-300/30 max-w-sm">
+    <h1 class="text-2xl font-semibold mb-4 text-pink-300">💌 Para Bárbara 💌</h1>
+
+    <button 
+      id="mensagemBtn"
+      class="bg-pink-500 hover:bg-pink-600 text-white font-semibold px-6 py-2 rounded-full transition"
+    >
+      Clique aqui 💖
+    </button>
+
+    <p id="mensagemTexto" class="mt-4 text-lg text-pink-200 opacity-0 transition duration-700">
+      <!-- Texto aparecerá aqui -->
+    </p>
+  </div>
+
+  <!-- Botão extra -->
+  <div class="mt-8">
+    <button class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full transition">
+      💫 Kayky está preparando uma grande surpresa... Apenas aguarde logo vai está pronto. 💫
+    </button>
+  </div>
+
+  <!-- Script da mensagem -->
+  <script>
+    const mensagemBtn = document.getElementById("mensagemBtn");
+    const mensagemTexto = document.getElementById("mensagemTexto");
+    let exibido = false;
+
+    const textoRomantico = "Bárbara, desde o momento em que te conheci, tudo ficou mais bonito. Você é a luz que dá sentido às minhas estrelas. 💖";
+
+    mensagemBtn.addEventListener("click", () => {
+      if (!exibido) {
+        let i = 0;
+        mensagemTexto.textContent = "";
+        mensagemTexto.classList.remove("opacity-0");
+        const intervalo = setInterval(() => {
+          mensagemTexto.textContent += textoRomantico[i];
+          i++;
+          if (i === textoRomantico.length) clearInterval(intervalo);
+        }, 50);
+        exibido = true;
+      }
+    });
+  </script>
+
+</body>
+</html>
